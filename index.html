@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>오랑우탄 정글 클리커 (텍스트 버전)</title>
+    <style>
+        /* CSS: 디자인 및 애니메이션 */
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background-color: #a5d6a7; /* 밝은 녹색 (정글 분위기) */
+            padding: 20px;
+            color: #333;
+        }
+        #game-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #fffde7; /* 밝은 크림색 */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 3px solid #6d4c41;
+        }
+        #score-display {
+            font-size: 3.5em; /* 점수 텍스트 크기 매우 크게 */
+            margin-bottom: 15px;
+            color: #ffb300; 
+            font-weight: bold;
+        }
+        .current-pet-name {
+            font-size: 1.5em;
+            color: #d84315; 
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        /* 🐒 이미지를 대체할 텍스트(이모지) 컨테이너 */
+        #orangutan-clicker {
+            font-size: 150px; /* 오랑우탄 이모지를 매우 크게 표시 */
+            cursor: pointer;
+            user-select: none; /* 드래그 방지 */
+            margin: 20px 0;
+            transition: transform 0.1s ease-out;
+        }
+        #orangutan-clicker:active {
+            transform: scale(0.90); /* 클릭 시 살짝 줄어듦 */
+        }
+        
+        /* 버프 알림 배너 스타일 */
+        #buff-banner {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translate(-50%, -100%); 
+            background-color: #43a047;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 1000;
+            transition: transform 0.5s ease-out;
+        }
+        #buff-banner.show {
+            transform: translate(-50%, 0);
+        }
+        .info-text {
+            font-size: 1.0em; /* 정보 텍스트 크기 약간 키움 */
+            color: #555;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>🌳 오랑우탄 정글 클리커 🍌</h1>
+        <div id="score-display">바나나: <span id="score-count">0</span></div>
+
+        <div class="current-pet-name">오랑우탄 '킹콩'</div>
+        
+        <div id="orangutan-clicker">🦧</div>
+        
+        <div class="info-text">버프까지 남은 클릭: <span id="clicks-to-buff">1~100</span> | 현재 클릭 파워: <span id="cp-power-display">1</span></div>
+    </div>
+    
+    <div id="buff-banner"></div>
+
+    <script>
+        // --- 1. 변수 설정 ---
+        let score = 0;             
+        let clickPower = 1;         
+        let clicksSinceLastBuff = 0;
+        let nextBuffTarget = Math.floor(Math.random() * 100) + 1; // 1~100 랜덤
+
+        // 버프 상태 변수
+        let clickBuffMultiplier = 1; 
+
+        // DOM 요소들
+        const scoreCountDisplay = document.getElementById('score-count');
+        const clicksToBuffDisplay = document.getElementById('clicks-to-buff');
+        const cpPowerDisplay = document.getElementById('cp-power-display');
+        const orangutanClicker = document.getElementById('orangutan-clicker');
+        const buffBanner = document.getElementById('buff
